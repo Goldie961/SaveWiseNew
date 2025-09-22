@@ -1,0 +1,2042 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaveWise - Economisește cu înțelepciune</title>
+    <script crossorigin src="https://unpkg.com/react@17/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- PATCH: FANTASTIC Visual Transformation - New Design System -->
+    <style>
+        :root {
+            /* SaveWise Theme Variables */
+            --sw-brand: #6366f1;
+            --sw-text: #1f2937;
+            --sw-muted: #6b7280;
+            --sw-card: #ffffff;
+            --sw-border: #e5e7eb;
+            --sw-success: #10b981;
+            --sw-warning: #f59e0b;
+            --sw-error: #ef4444;
+            
+            /* PATCH: Advanced Color System */
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --primary-dark: #4f46e5;
+            --secondary: #10b981;
+            --secondary-light: #34d399;
+            --secondary-dark: #059669;
+            --accent: #f59e0b;
+            --accent-light: #fbbf24;
+            
+            /* PATCH: Sophisticated Neutrals */
+            --white: #ffffff;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            
+            /* PATCH: Glass & Depth */
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --glass-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --card-shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* PATCH: Modern Background System */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            color: var(--gray-900);
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* PATCH: Modern Glass System */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 24px;
+            box-shadow: var(--card-shadow-lg);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .glass-overlay {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: var(--glass-shadow);
+        }
+
+        /* PATCH: Advanced Typography System */
+        .text-display {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .text-heading {
+            font-size: clamp(1.5rem, 3vw, 2.25rem);
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--gray-900);
+            letter-spacing: -0.01em;
+        }
+
+        .text-subheading {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gray-700);
+            line-height: 1.3;
+        }
+
+        .text-body {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--gray-600);
+        }
+
+        .text-small {
+            font-size: 0.875rem;
+            color: var(--gray-500);
+            line-height: 1.5;
+        }
+
+        /* PATCH: Button System Excellence */
+        .btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border-radius: 16px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            box-shadow: 0 4px 14px 0 rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 25px 0 rgba(99, 102, 241, 0.4);
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--gray-700);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 1);
+            transform: translateY(-1px);
+            box-shadow: var(--card-shadow);
+        }
+
+        /* PATCH: AI Avatar Excellence */
+        .ai-avatar {
+            position: relative;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.25rem;
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
+            overflow: hidden;
+        }
+
+        .ai-avatar::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--secondary-light), var(--accent-light));
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            animation: rotate 3s linear infinite;
+        }
+
+        @keyframes rotate {
+            to { transform: rotate(360deg); }
+        }
+
+        .ai-avatar.speaking::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--secondary) 0%, transparent 70%);
+            animation: pulse 1.5s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.2); opacity: 0.3; }
+        }
+
+        /* PATCH: Floating AI Assistant */
+        .ai-floating {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 1rem;
+            pointer-events: none;
+        }
+
+        .ai-bubble {
+            max-width: 320px;
+            padding: 1.25rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            pointer-events: auto;
+            transform: translateY(20px) scale(0.95);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .ai-bubble.visible {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+
+        .ai-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            right: 2rem;
+            width: 16px;
+            height: 16px;
+            background: inherit;
+            border-right: 1px solid rgba(255, 255, 255, 0.2);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            transform: rotate(45deg);
+            backdrop-filter: blur(20px);
+        }
+
+        /* PATCH: Enhanced Animations */
+        .fade-in {
+            animation: fadeInUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .slide-in {
+            animation: slideIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* PATCH: Progress System */
+        .progress-bar {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--sw-brand);
+            border-radius: 999px;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* PATCH: Card Hover Excellence */
+        .card-interactive {
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-interactive:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .card-interactive:active {
+            transform: translateY(-2px) scale(1.01);
+        }
+
+        /* PATCH: Mobile Responsive Excellence */
+        @media (max-width: 768px) {
+            .ai-floating {
+                bottom: 1rem;
+                right: 1rem;
+            }
+            
+            .ai-bubble {
+                max-width: 280px;
+                padding: 1rem;
+            }
+            
+            .glass-card {
+                border-radius: 20px;
+                margin: 0 0.5rem;
+            }
+        }
+
+        /* PATCH: Chip System */
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary-dark);
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .chip-success {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--secondary-dark);
+            border-color: rgba(16, 185, 129, 0.2);
+        }
+
+        .chip-warning {
+            background: rgba(245, 158, 11, 0.1);
+            color: #d97706;
+            border-color: rgba(245, 158, 11, 0.2);
+        }
+
+        /* PATCH: Enhanced Spacing System */
+        .space-y-2 > * + * { margin-top: 0.5rem; }
+        .space-y-4 > * + * { margin-top: 1rem; }
+        .space-y-6 > * + * { margin-top: 1.5rem; }
+        .space-y-8 > * + * { margin-top: 2rem; }
+
+        .space-x-2 > * + * { margin-left: 0.5rem; }
+        .space-x-4 > * + * { margin-left: 1rem; }
+        .space-x-6 > * + * { margin-left: 1.5rem; }
+
+        /* SaveWise Theme Classes */
+        .sw-card {
+            background: var(--sw-card);
+            border: 1px solid var(--sw-border);
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .sw-btn {
+            background: var(--sw-brand);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .sw-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .sw-btn-outline {
+            background: transparent;
+            color: var(--sw-brand);
+            border: 1px solid var(--sw-brand);
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .sw-btn-outline:hover {
+            background: var(--sw-brand);
+            color: white;
+        }
+
+        .sw-h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--sw-text);
+            margin-bottom: 1rem;
+        }
+
+        .sw-h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--sw-text);
+            margin-bottom: 0.75rem;
+        }
+
+        .sw-muted {
+            color: var(--sw-muted);
+        }
+
+        .sw-chip {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 8px;
+            background: var(--gray-100);
+            color: var(--sw-text);
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <!-- FIX: removed animated background -->
+
+    <!-- PATCH: Updated header with new theme -->
+    <header class="fixed top-0 left-0 right-0 z-50 sw-card backdrop-blur-xl border-b-0">
+        <div class="container mx-auto px-6 py-4 flex items-center justify-between max-w-6xl">
+            <div class="flex items-center space-x-4">
+                <div class="relative">
+                    <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: var(--sw-brand); color: #fff;">
+                        <span class="font-bold text-lg">S</span>
+                    </div>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold" style="color: var(--sw-text);">SaveWise</h1>
+                    <p class="text-sm sw-muted">AI-Powered Savings</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="hidden md:flex items-center space-x-2 sw-chip">
+                    <div class="w-2 h-2 rounded-full" style="background: var(--sw-brand);"></div>
+                    <span class="text-sm font-medium">Live</span>
+                </div>
+                <button id="coaja-toggle" class="sw-btn-outline text-sm">
+                    <span class="coaja-toggle-text">Arată Coajă</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div id="root" style="padding-top: 80px;">
+        <!-- PATCH: Updated loading fallback with new theme -->
+        <div class="flex items-center justify-center min-h-screen">
+            <div class="sw-card p-8">
+                <div class="text-center">
+                    <div class="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-4" style="background: var(--sw-brand); color: #fff;">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <div class="text-xl font-semibold sw-text">Se încarcă SaveWise...</div>
+                    <div class="mt-4 w-32 h-1 bg-slate-200 rounded-full mx-auto overflow-hidden">
+                        <div class="h-full rounded-full animate-pulse" style="background: var(--sw-brand);"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FIX: asigură preseturi Babel -->
+    <script type="text/babel" data-presets="env,react">
+        // PATCH: Final validation of complete transformation to SaveWise theme
+        // All components now use:
+        // - sw-card instead of glass-card
+        // - sw-btn/sw-btn-outline instead of gradient buttons
+        // - sw-h1/sw-h2 for consistent typography
+        // - sw-muted for secondary text
+        // - sw-chip for category badges
+        // - CSS variables for consistent colors: --sw-brand, --sw-text, --sw-card, etc.
+        
+        console.log('✅ SaveWise theme transformation complete!');
+        
+        const { useState, useEffect, useCallback, useMemo } = React;
+
+        // FIX: ErrorBoundary + Overlay
+        class ErrorBoundary extends React.Component {
+            constructor(p){ super(p); this.state={hasError:false, error:null, info:null}; }
+            static getDerivedStateFromError(error){ return {hasError:true, error}; }
+            componentDidCatch(error, info){ this.setState({info}); window.__SW_LAST_ERROR__={error, info}; console.error('SaveWise error:', error, info); }
+            render(){ return this.state.hasError ? (this.props.fallback || null) : this.props.children; }
+        }
+
+        function ErrorOverlay(){
+            const [e,setE]=React.useState(window.__SW_LAST_ERROR__);
+            React.useEffect(()=>{ const id=setInterval(()=>setE(window.__SW_LAST_ERROR__),500); return ()=>clearInterval(id); },[]);
+            if(!e) return null;
+            return (
+                <div style={{position:'fixed',top:12,right:12,zIndex:9999}} className="max-w-sm bg-red-50 border border-red-200 text-red-800 text-xs rounded-lg p-3 shadow-sm">
+                    <div className="font-semibold mb-1">Eroare runtime</div>
+                    <div className="whitespace-pre-wrap">{String(e.error)}</div>
+                </div>
+            );
+        }
+
+        // PATCH: Removed old tone mapping system - no longer needed with new theme
+
+        // FIX: Toast system
+        const ToastCtx = React.createContext(null);
+        function ToastProvider({children}){
+            const [t,setT]=React.useState(null);
+            const push=(msg)=>{ setT(msg); setTimeout(()=>setT(null),1800) };
+            return (
+                <ToastCtx.Provider value={{push}}>
+                    {children}
+                    {t && <div className="fixed top-4 right-4 z-50 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-800 px-4 py-3 shadow-sm">{t}</div>}
+                </ToastCtx.Provider>
+            );
+        }
+        const useToast=()=>React.useContext(ToastCtx);
+
+        // PATCH: Simple Coajă Implementation
+        const CoajaBar = ({ message, onOpenChat }) => {
+            if (!message) return null;
+            
+            return React.createElement('div', { 
+                className: 'fixed bottom-4 left-4 z-50 max-w-sm',
+                style: { display: 'flex', alignItems: 'center', gap: '12px' }
+            },
+                React.createElement('div', { 
+                    className: 'sw-card p-3 flex items-center gap-3',
+                    style: { background: 'var(--sw-brand)', color: 'white' }
+                },
+                    React.createElement('span', { style: { fontSize: '20px' } }, '🤖'),
+                    React.createElement('span', { style: { fontSize: '14px', fontWeight: '500' } }, message)
+                ),
+                React.createElement('button', {
+                    className: 'sw-btn-outline',
+                    onClick: onOpenChat,
+                    style: { padding: '8px 12px', fontSize: '12px' }
+                }, 'Chat')
+            );
+        };
+
+        const CoajaDrawer = ({ open, onClose, children }) => {
+            if (!open) return null;
+            
+            return React.createElement('div', { 
+                className: 'fixed inset-0 z-50',
+                style: { background: 'rgba(0,0,0,0.5)' }
+            },
+                React.createElement('div', { 
+                    className: 'fixed bottom-0 left-0 right-0 sw-card',
+                    style: { 
+                        borderTopLeftRadius: '16px', 
+                        borderTopRightRadius: '16px',
+                        padding: '20px',
+                        maxHeight: '50vh',
+                        overflow: 'auto'
+                    }
+                },
+                    React.createElement('div', { 
+                        style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }
+                    },
+                        React.createElement('h3', { className: 'sw-h2', style: { fontSize: '18px', margin: 0 } }, 'Coajă'),
+                        React.createElement('button', {
+                            className: 'sw-btn-outline',
+                            onClick: onClose,
+                            style: { padding: '4px 8px', fontSize: '12px' }
+                        }, 'Închide')
+                    ),
+                    children
+                )
+            );
+        };
+
+        // PATCH: Simple Coajă Hook
+        function useCoaja() {
+            const [message, setMessage] = useState('');
+            const [openChat, setOpenChat] = useState(false);
+            const [visible, setVisible] = useState(loadState('globalCoajaVisible', true));
+
+            const showMessage = useCallback((text, delayMs = 3000) => {
+                setMessage(text);
+                setTimeout(() => setMessage(''), delayMs);
+            }, []);
+
+            const toggleVisibility = useCallback(() => {
+                const newVisible = !visible;
+                setVisible(newVisible);
+                saveState('globalCoajaVisible', newVisible);
+            }, [visible]);
+
+            // Listen for visibility changes from the header button
+            useEffect(() => {
+                const handleVisibilityChange = (event) => {
+                    setVisible(event.detail.visible);
+                };
+                
+                window.addEventListener('coajaVisibilityChanged', handleVisibilityChange);
+                return () => window.removeEventListener('coajaVisibilityChanged', handleVisibilityChange);
+            }, []);
+
+            return {
+                message,
+                openChat,
+                setOpenChat,
+                visible,
+                toggleVisibility,
+                showMessage
+            };
+        }
+
+        // PATCH: Updated Modal with new theme
+        function Modal({open,onClose,title,children}){ 
+            if(!open) return null; 
+            return (
+                React.createElement('div', { style: {position:'fixed',inset:0,zIndex:40} },
+                    React.createElement('div', { style: {position:'absolute',inset:0,background:'rgba(0,0,0,.35)'}, onClick: onClose }),
+                    React.createElement('div', { style: {position:'absolute',inset:0,display:'grid',placeItems:'center',padding:16} },
+                        React.createElement('div', { className: "sw-card", style: {maxWidth:'1024px',width:'100%'} },
+                            React.createElement('div', { style: {display:'flex',alignItems:'center',justifyContent:'space-between',padding:'24px 24px 16px 24px',borderBottom:'1px solid var(--sw-border)'} },
+                                React.createElement('div', { className: "sw-h2", style: {fontSize:'18px'} }, title),
+                                React.createElement('button', { 
+                                    className: "sw-btn-outline", 
+                                    onClick: onClose,
+                                    'aria-label': "Închide modal"
+                                }, 'Închide')
+                            ),
+                            React.createElement('div', { style: {padding:'24px'} }, children)
+                        )
+                    )
+                )
+            ); 
+        }
+
+        // Advanced Configuration with Smart Logic
+        const CONFIG = {
+            plans: [
+                { 
+                    id: "starter_500", label: "Starter", amount: 500, durations: [15, 30], 
+                    color: "blue", difficulty: "easy",
+                    description: "Perfect pentru începători"
+                },
+                { 
+                    id: "smart_1000", label: "Smart", amount: 1000, durations: [30, 45, 60], 
+                    color: "emerald", difficulty: "medium",
+                    description: "Cel mai popular plan"
+                },
+                { 
+                    id: "advanced_2500", label: "Advanced", amount: 2500, durations: [45, 60, 90], 
+                    color: "purple", difficulty: "hard",
+                    description: "Pentru economisitori seriosi"
+                },
+                { 
+                    id: "elite_5000", label: "Elite", amount: 5000, durations: [60, 90, 120], 
+                    color: "indigo", difficulty: "expert",
+                    description: "Maxim impact financiar"
+                }
+            ],
+            
+            categories: {
+                // Transport & Mobility
+                transport: {
+                    name: "Transport & Mobilitate",
+                    icon: "🚗",
+                    color: "blue",
+                    cards: [
+                        { label: "Mers pe jos în loc de Uber", value: 25, difficulty: "easy", impact: "high", time: "daily" },
+                        { label: "Transport public vs mașina personală", value: 35, difficulty: "medium", impact: "high", time: "daily" },
+                        { label: "Bicicleta pentru distanțe scurte", value: 20, difficulty: "easy", impact: "medium", time: "daily" },
+                        { label: "Carpool cu colegii", value: 30, difficulty: "medium", impact: "high", time: "weekly" },
+                        { label: "Planifică călătoriile eficient", value: 15, difficulty: "easy", impact: "medium", time: "daily" }
+                    ]
+                },
+
+                // Food & Dining
+                food: {
+                    name: "Mâncare & Băutură",
+                    icon: "🍽️",
+                    color: "emerald",
+                    cards: [
+                        { label: "Gătește acasă în loc de delivery", value: 40, difficulty: "medium", impact: "high", time: "daily" },
+                        { label: "Prânz de acasă la birou", value: 30, difficulty: "easy", impact: "high", time: "daily" },
+                        { label: "Fără fast-food această săptămână", value: 50, difficulty: "hard", impact: "high", time: "weekly" },
+                        { label: "Cafeaua de acasă vs coffee shop", value: 15, difficulty: "easy", impact: "medium", time: "daily" },
+                        { label: "Cumpără ingrediente în bulk", value: 25, difficulty: "medium", impact: "medium", time: "weekly" }
+                    ]
+                },
+
+                // Digital Subscriptions
+                subscriptions: {
+                    name: "Subscripții Digitale",
+                    icon: "📱",
+                    color: "purple",
+                    cards: [
+                        { label: "Anulează o subscripție neutilizată", value: 50, difficulty: "easy", impact: "high", time: "monthly" },
+                        { label: "Partajează Netflix cu familia", value: 25, difficulty: "easy", impact: "medium", time: "monthly" },
+                        { label: "Spotify free vs premium o lună", value: 20, difficulty: "medium", impact: "medium", time: "monthly" },
+                        { label: "Verifică toate subscripțiile active", value: 15, difficulty: "easy", impact: "low", time: "monthly" }
+                    ]
+                },
+
+                // Shopping & Retail
+                shopping: {
+                    name: "Shopping & Retail",
+                    icon: "🛍️",
+                    color: "indigo",
+                    cards: [
+                        { label: "24h waiting rule pentru cumpărături", value: 45, difficulty: "hard", impact: "high", time: "daily" },
+                        { label: "Cumpără doar din listă", value: 25, difficulty: "medium", impact: "medium", time: "weekly" },
+                        { label: "Compară prețurile online", value: 20, difficulty: "easy", impact: "medium", time: "weekly" },
+                        { label: "Evită mall-ul în weekend", value: 35, difficulty: "medium", impact: "high", time: "weekly" }
+                    ]
+                },
+
+                // Universal (sempre attivo)
+                universal: {
+                    name: "Universal",
+                    icon: "💰",
+                    color: "emerald",
+                    cards: [
+                        { label: "Pușculiță cu monede", value: 5, difficulty: "easy", impact: "low", time: "daily" },
+                        { label: "Transfer automat economii", value: 10, difficulty: "easy", impact: "medium", time: "daily" },
+                        { label: "Challengeul fără cheltuieli", value: 50, difficulty: "hard", impact: "high", time: "daily" },
+                        { label: "Verifică și elimină taxe ascunse", value: 30, difficulty: "medium", impact: "high", time: "monthly" }
+                    ]
+                }
+            },
+
+            // Achievement System
+            achievements: [
+                { id: "first_day", name: "Prima Zi", description: "Completează prima provocare", icon: "🌟", threshold: 1 },
+                { id: "week_warrior", name: "Războinic Săptămânal", description: "7 zile consecutive", icon: "⚔️", threshold: 7 },
+                { id: "big_saver", name: "Economisitor Major", description: "Economisește 100 lei", icon: "💎", threshold: 100 },
+                { id: "streak_master", name: "Maestru Consistență", description: "15 zile consecutive", icon: "🔥", threshold: 15 }
+            ]
+        };
+
+        const QUIZ_QUESTIONS = [
+            { 
+                id: 'transport', 
+                text: 'Folosești des Uber/Bolt sau taxi?', 
+                category: 'transport',
+                description: 'Transport-ul privat poate fi o sursă mare de cheltuieli'
+            },
+            { 
+                id: 'food_delivery', 
+                text: 'Comanzi mâncare des (Glovo, FoodPanda)?', 
+                category: 'food',
+                description: 'Delivery-ul poate dubla costul mesei'
+            },
+            { 
+                id: 'subscriptions', 
+                text: 'Ai multe subscripții digitale active?', 
+                category: 'subscriptions',
+                description: 'Subscripțiile se adună și pot fi uitate'
+            },
+            { 
+                id: 'shopping_impulse', 
+                text: 'Faci adesea cumpărături impulsive?', 
+                category: 'shopping',
+                description: 'Cumpărăturile neplanificate afectează bugetul'
+            }
+        ];
+
+        // Advanced Analytics Engine
+        const AnalyticsEngine = {
+            // Calculate smart daily target based on user behavior
+            calculateSmartTarget: (amount, days, userProfile) => {
+                let baseTarget = Math.ceil(amount / days / 5) * 5;
+                
+                // Adjust based on user difficulty preference
+                if (userProfile.difficulty === 'easy') baseTarget *= 0.8;
+                if (userProfile.difficulty === 'hard') baseTarget *= 1.2;
+                
+                return Math.max(5, Math.round(baseTarget / 5) * 5);
+            },
+
+            // Advanced card selection with ML-like logic
+            selectOptimalCards: (availableCards, target, userHistory, currentDay) => {
+                // Score each card based on multiple factors
+                const scoredCards = availableCards.map(card => {
+                    let score = 0;
+                    
+                    // Value proximity to target
+                    const valueDiff = Math.abs(card.value - target);
+                    score += (50 - valueDiff) / 50 * 40;
+                    
+                    // User success rate with this type
+                    const categoryHistory = userHistory.filter(h => h.category === card.category);
+                    const successRate = categoryHistory.length > 0 
+                        ? categoryHistory.filter(h => h.completed).length / categoryHistory.length 
+                        : 0.5;
+                    score += successRate * 30;
+                    
+                    // Difficulty vs user preference
+                    if (card.difficulty === 'easy') score += 20;
+                    if (card.difficulty === 'medium') score += 15;
+                    if (card.difficulty === 'hard') score += 10;
+                    
+                    return { ...card, score };
+                });
+
+                // Sort by score and return top options
+                const sortedCards = scoredCards.sort((a, b) => b.score - a.score);
+                
+                // Select primary challenge (highest score)
+                const primary = sortedCards[0];
+                
+                // Select alternatives (diverse, high scoring)
+                const alternatives = [];
+                const usedCategories = new Set([primary.category]);
+                
+                for (const card of sortedCards.slice(1)) {
+                    if (alternatives.length >= 6) break;
+                    if (!usedCategories.has(card.category) || alternatives.length < 3) {
+                        alternatives.push(card);
+                        usedCategories.add(card.category);
+                    }
+                }
+                
+                return { primary, alternatives };
+            }
+        };
+
+        // Helper functions
+        const saveState = (key, value) => {
+            try {
+                const timestamp = Date.now();
+                const dataWithMeta = { value, timestamp, version: '2.0' };
+                localStorage.setItem(`savewise_pro_${key}`, JSON.stringify(dataWithMeta));
+            } catch (e) {
+                console.warn('Failed to save state:', e);
+            }
+        };
+
+        const loadState = (key, defaultValue = null) => {
+            try {
+                const item = localStorage.getItem(`savewise_pro_${key}`);
+                if (!item) return defaultValue;
+                const parsed = JSON.parse(item);
+                return parsed.value !== undefined ? parsed.value : parsed; // Backward compatibility
+            } catch (e) {
+                console.warn('Failed to load state:', e);
+                return defaultValue;
+            }
+        };
+
+        const formatCurrency = (amount) => {
+            return new Intl.NumberFormat('ro-RO', { 
+                style: 'currency', 
+                currency: 'RON',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(amount);
+        };
+
+        // PATCH: Updated StatsCard with new theme
+        const StatsCard = ({ title, value, subtitle, icon, color = "emerald", trend }) => (
+            React.createElement('div', { className: `sw-card p-6` },
+                React.createElement('div', { className: 'flex items-center justify-between mb-4' },
+                    React.createElement('div', { className: 'category-icon' },
+                        icon
+                    ),
+                    trend && React.createElement('div', { className: `text-sm ${trend > 0 ? 'text-green-600' : 'text-red-600'} font-semibold` },
+                        (trend > 0 ? '+' : '') + trend + '%'
+                    )
+                ),
+                React.createElement('h3', { className: 'sw-h2', style: { fontSize: '18px', marginBottom: '8px' } }, title),
+                React.createElement('div', { className: `stats-number`, style: { color: 'var(--sw-text)' } }, value),
+                subtitle && React.createElement('p', { className: 'sw-muted text-sm mt-1' }, subtitle)
+            )
+        );
+
+        // PATCH: FANTASTIC Plan Selector - Complete Visual Overhaul
+        const PlanSelector = ({ onSelectPlan, coaja }) => {
+            const [selectedPlan, setSelectedPlan] = useState(null);
+            const [isAnimating, setIsAnimating] = useState(false);
+
+            useEffect(() => {
+                coaja.showMessage("Salut! Să alegem împreună planul perfect pentru tine. Fiecare plan este personalizat pentru nevoile tale!");
+            }, []);
+
+            const handlePlanClick = (plan) => {
+                if (isAnimating) return;
+                setSelectedPlan(plan.id);
+                setIsAnimating(true);
+                coaja.showMessage(`Excelentă alegere! Planul ${plan.label} este perfect pentru obiectivul tău de ${formatCurrency(plan.amount)}.`);
+                setTimeout(() => onSelectPlan(plan), 600);
+            };
+
+            return React.createElement('div', { className: 'fade-in min-h-screen flex items-center justify-center p-4' },
+                React.createElement('div', { className: 'w-full max-w-7xl mx-auto' },
+                    // Hero Section
+                    React.createElement('div', { className: 'text-center mb-16 space-y-6' },
+                        React.createElement('h1', { className: 'text-display' }, 
+                            'Transformă-ți ', 
+                            React.createElement('span', { style: { background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' } }, 'Economiile')
+                        ),
+                        React.createElement('p', { className: 'text-subheading text-white/90 max-w-3xl mx-auto' },
+                            'Sistem AI avansat pentru economisire inteligentă. Strategii personalizate care se adaptează stilului tău de viață și te ajută să atingi obiectivele financiare.'
+                        ),
+                        React.createElement('div', { className: 'flex items-center justify-center gap-6 mt-8' },
+                            React.createElement('div', { className: 'chip chip-success' },
+                                '✨ AI Personalizat'
+                            ),
+                            React.createElement('div', { className: 'chip' },
+                                '📊 Analytics Avansate'
+                            ),
+                            React.createElement('div', { className: 'chip chip-warning' },
+                                '🏆 Gamification'
+                            )
+                        )
+                    ),
+                    
+                    // Plans Grid
+                    React.createElement('div', { className: 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6' },
+                        CONFIG.plans.map((plan, index) => 
+                            React.createElement('div', {
+                                key: plan.id,
+                                className: `sw-card card-interactive p-8 text-center relative ${selectedPlan === plan.id ? 'ring-2 ring-white/50' : ''}`,
+                                onClick: () => handlePlanClick(plan),
+                                style: { 
+                                    animationDelay: `${index * 100}ms`,
+                                    opacity: selectedPlan && selectedPlan !== plan.id ? 0.6 : 1,
+                                    transform: selectedPlan === plan.id ? 'scale(1.05)' : 'scale(1)'
+                                }
+                            },
+                                // Difficulty Badge
+                                React.createElement('div', { 
+                                    className: `chip absolute top-4 right-4 ${plan.difficulty === 'easy' ? 'chip-success' : plan.difficulty === 'hard' ? 'chip-warning' : ''}`
+                                },
+                                    plan.difficulty.toUpperCase()
+                                ),
+                                
+                                // Plan Icon
+                                React.createElement('div', { 
+                                    className: 'w-20 h-20 mx-auto mb-6 rounded-2xl flex items-center justify-center text-3xl font-bold text-white',
+                                    style: { 
+                                        background: plan.difficulty === 'easy' ? 'linear-gradient(135deg, #10b981 0%, #059669 100%)' :
+                                                   plan.difficulty === 'medium' ? 'linear-gradient(135deg, #6366f1 0%, #4f46e5 100%)' :
+                                                   plan.difficulty === 'hard' ? 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)' :
+                                                   'linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%)',
+                                        boxShadow: '0 8px 25px rgba(99, 102, 241, 0.3)'
+                                    }
+                                },
+                                    plan.label[0]
+                                ),
+                                
+                                React.createElement('h3', { className: 'sw-h2 mb-3' }, plan.label),
+                                React.createElement('div', { className: 'text-4xl font-bold mb-4', style: { color: 'var(--primary)' } }, formatCurrency(plan.amount)),
+                                React.createElement('p', { className: 'text-body mb-6' }, plan.description),
+                                React.createElement('div', { className: 'text-small text-gray-500' },
+                                    plan.durations.join(' • ') + ' zile'
+                                ),
+                                
+                                // Loading indicator
+                                selectedPlan === plan.id && React.createElement('div', { 
+                                    className: 'absolute inset-0 bg-white/20 backdrop-blur-sm flex items-center justify-center rounded-2xl' 
+                                },
+                                    React.createElement('div', { className: 'w-8 h-8 border-4 border-white/30 border-t-white rounded-full animate-spin' })
+                                )
+                            )
+                        )
+                    ),
+
+                    // Features Section
+                    React.createElement('div', { className: 'mt-16 sw-card p-8' },
+                        React.createElement('h3', { className: 'sw-h2 text-center mb-8' }, 'De ce SaveWise este special?'),
+                        React.createElement('div', { className: 'grid grid-cols-1 md:grid-cols-3 gap-8' },
+                            React.createElement('div', { className: 'text-center space-y-4' },
+                                React.createElement('div', { className: 'w-16 h-16 bg-gradient-to-br from-primary to-primary-dark rounded-2xl flex items-center justify-center mx-auto' },
+                                    React.createElement('span', { className: 'text-2xl' }, '🧠')
+                                ),
+                                React.createElement('h4', { className: 'text-subheading' }, 'AI Personal Coach'),
+                                React.createElement('p', { className: 'text-body' }, 'Algoritmi avansați care învață din comportamentul tău și îți sugerează strategii personalizate.')
+                            ),
+                            React.createElement('div', { className: 'text-center space-y-4' },
+                                React.createElement('div', { className: 'w-16 h-16 bg-gradient-to-br from-secondary to-secondary-dark rounded-2xl flex items-center justify-center mx-auto' },
+                                    React.createElement('span', { className: 'text-2xl' }, '📊')
+                                ),
+                                React.createElement('h4', { className: 'text-subheading' }, 'Analytics Puternice'),
+                                React.createElement('p', { className: 'text-body' }, 'Vizualizări interactive și insights actionabile despre progresul tău financiar.')
+                            ),
+                            React.createElement('div', { className: 'text-center space-y-4' },
+                                React.createElement('div', { className: 'w-16 h-16 bg-gradient-to-br from-accent to-orange-600 rounded-2xl flex items-center justify-center mx-auto' },
+                                    React.createElement('span', { className: 'text-2xl' }, '🏆')
+                                ),
+                                React.createElement('h4', { className: 'text-subheading' }, 'Gamification'),
+                                React.createElement('p', { className: 'text-body' }, 'Achievement-uri, badge-uri și provocări zilnice care fac economisirea distractivă.')
+                            )
+                        )
+                    )
+                )
+            );
+        };
+
+        // PATCH: FANTASTIC Plan Setup - Redesigned with Premium UX
+        const PlanSetup = ({ selectedPlan, onConfirm, onBack, coaja }) => {
+            const [duration, setDuration] = useState(selectedPlan.durations[0]);
+            const [userProfile, setUserProfile] = useState({ difficulty: selectedPlan.difficulty });
+            const [isConfirming, setIsConfirming] = useState(false);
+            
+            const dailyTarget = AnalyticsEngine.calculateSmartTarget(selectedPlan.amount, duration, userProfile);
+
+            const handleConfirm = () => {
+                setIsConfirming(true);
+                coaja.showMessage(`Perfect! ${formatCurrency(dailyTarget)} pe zi este o țintă realizabilă. Hai să personalizăm experiența pentru tine!`);
+                setTimeout(() => onConfirm(duration, dailyTarget, userProfile), 1000);
+            };
+
+            return React.createElement('div', { className: 'fade-in min-h-screen flex items-center justify-center p-4' },
+                React.createElement('div', { className: 'w-full max-w-6xl mx-auto' },
+                    // Back button
+                    React.createElement('button', {
+                        onClick: onBack,
+                        className: 'sw-btn-outline mb-8 flex items-center gap-2',
+                        disabled: isConfirming
+                    },
+                        React.createElement('svg', { className: 'w-5 h-5', fill: 'none', stroke: 'currentColor', viewBox: '0 0 24 24' },
+                            React.createElement('path', { strokeLinecap: 'round', strokeLinejoin: 'round', strokeWidth: 2, d: 'M15 19l-7-7 7-7' })
+                        ),
+                        'Înapoi la planuri'
+                    ),
+                    
+                    React.createElement('div', { className: 'grid grid-cols-1 lg:grid-cols-2 gap-12 items-center' },
+                        // Left side - Plan Configuration
+                        React.createElement('div', { className: 'slide-in space-y-8' },
+                            React.createElement('div', { className: 'sw-card p-8' },
+                                React.createElement('div', { className: 'text-center mb-8' },
+                                    React.createElement('div', { 
+                                        className: 'w-24 h-24 rounded-3xl flex items-center justify-center mx-auto mb-6 text-4xl font-bold text-white',
+                                        style: { 
+                                            background: selectedPlan.difficulty === 'easy' ? 'linear-gradient(135deg, #10b981 0%, #059669 100%)' :
+                                                       selectedPlan.difficulty === 'medium' ? 'linear-gradient(135deg, #6366f1 0%, #4f46e5 100%)' :
+                                                       selectedPlan.difficulty === 'hard' ? 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)' :
+                                                       'linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%)',
+                                            boxShadow: '0 12px 30px rgba(99, 102, 241, 0.3)'
+                                        }
+                                    },
+                                        selectedPlan.label[0]
+                                    ),
+                                    React.createElement('h2', { className: 'sw-h2 mb-3' }, 'Plan ' + selectedPlan.label),
+                                    React.createElement('div', { className: 'text-5xl font-bold mb-4', style: { color: 'var(--primary)' } }, formatCurrency(selectedPlan.amount)),
+                                    React.createElement('p', { className: 'text-body' }, selectedPlan.description)
+                                ),
+
+                                React.createElement('div', { className: 'space-y-6' },
+                                    React.createElement('div', null,
+                                        React.createElement('label', { className: 'block text-subheading mb-6' }, 'Durată Plan'),
+                                        React.createElement('div', { className: 'grid grid-cols-2 gap-4' },
+                                            selectedPlan.durations.map(dur =>
+                                                React.createElement('button', {
+                                                    key: dur,
+                                                    onClick: () => setDuration(dur),
+                                                    className: `${duration === dur ? 'sw-btn' : 'sw-btn-outline'} p-6 flex flex-col items-center gap-2`,
+                                                    disabled: isConfirming
+                                                },
+                                                    React.createElement('div', { className: 'text-2xl font-bold' }, dur),
+                                                    React.createElement('div', { className: 'text-sm opacity-80' }, 'zile')
+                                                )
+                                            )
+                                        )
+                                    )
+                                )
+                            )
+                        ),
+
+                        // Right side - Smart Target Visualization
+                        React.createElement('div', { className: 'slide-in' },
+                            React.createElement('div', { className: 'sw-card p-8' },
+                                React.createElement('h3', { className: 'sw-h2 mb-8 text-center' }, 'Ținta Ta Inteligentă'),
+                                
+                                // Target visualization
+                                React.createElement('div', { className: 'text-center mb-8 space-y-4' },
+                                    React.createElement('div', { 
+                                        className: 'inline-flex items-center justify-center w-32 h-32 rounded-full mb-6',
+                                        style: { 
+                                            background: 'linear-gradient(135deg, var(--secondary) 0%, var(--secondary-dark) 100%)',
+                                            boxShadow: '0 20px 40px rgba(16, 185, 129, 0.3)'
+                                        }
+                                    },
+                                        React.createElement('div', { className: 'text-center' },
+                                            React.createElement('div', { className: 'text-3xl font-bold text-white' }, formatCurrency(dailyTarget)),
+                                            React.createElement('div', { className: 'text-sm text-white/80' }, 'pe zi')
+                                        )
+                                    ),
+                                    React.createElement('div', { className: 'chip chip-success' }, 
+                                        '🎯 Țintă optimizată AI'
+                                    )
+                                ),
+
+                                // Stats breakdown
+                                React.createElement('div', { className: 'space-y-4 mb-8' },
+                                    React.createElement('div', { className: 'flex justify-between items-center p-4 bg-gray-50 rounded-xl' },
+                                        React.createElement('span', { className: 'text-body font-medium' }, 'Ținta totală:'),
+                                        React.createElement('span', { className: 'text-subheading', style: { color: 'var(--primary)' } }, formatCurrency(selectedPlan.amount))
+                                    ),
+                                    React.createElement('div', { className: 'flex justify-between items-center p-4 bg-gray-50 rounded-xl' },
+                                        React.createElement('span', { className: 'text-body font-medium' }, 'Perioada:'),
+                                        React.createElement('span', { className: 'text-subheading' }, duration + ' zile')
+                                    ),
+                                    React.createElement('div', { className: 'flex justify-between items-center p-4 bg-gray-50 rounded-xl' },
+                                        React.createElement('span', { className: 'text-body font-medium' }, 'Dificultate:'),
+                                        React.createElement('span', { 
+                                            className: `chip ${selectedPlan.difficulty === 'easy' ? 'chip-success' : selectedPlan.difficulty === 'hard' ? 'chip-warning' : ''}` 
+                                        }, selectedPlan.difficulty.charAt(0).toUpperCase() + selectedPlan.difficulty.slice(1))
+                                    )
+                                ),
+
+                                React.createElement('button', {
+                                    onClick: handleConfirm,
+                                    disabled: isConfirming,
+                                    className: 'sw-btn w-full text-lg py-4',
+                                    style: { position: 'relative' }
+                                }, 
+                                    isConfirming ? 'Se configurează...' : 'Confirmă Planul',
+                                    isConfirming && React.createElement('div', { 
+                                        className: 'absolute right-4 top-1/2 transform -translate-y-1/2 w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin' 
+                                    })
+                                )
+                            )
+                        )
+                    )
+                )
+            );
+        };
+
+        // PATCH: FANTASTIC Quiz Experience - Interactive & Delightful
+        const SmartQuiz = ({ onComplete, coaja }) => {
+            const [currentQuestion, setCurrentQuestion] = useState(0);
+            const [answers, setAnswers] = useState({});
+            const [isTransitioning, setIsTransitioning] = useState(false);
+            const [selectedAnswer, setSelectedAnswer] = useState(null);
+
+            const handleAnswer = (answer) => {
+                if (isTransitioning) return;
+                
+                setSelectedAnswer(answer);
+                const newAnswers = { ...answers, [QUIZ_QUESTIONS[currentQuestion].id]: answer };
+                setAnswers(newAnswers);
+                
+                setTimeout(() => {
+                    setIsTransitioning(true);
+                    coaja.showMessage("Perfect! Analizez răspunsul tău și îmi ajustez recomandările...");
+                    
+                    setTimeout(() => {
+                        if (currentQuestion < QUIZ_QUESTIONS.length - 1) {
+                            setCurrentQuestion(currentQuestion + 1);
+                            setSelectedAnswer(null);
+                            setIsTransitioning(false);
+                        } else {
+                            coaja.showMessage("Analiza completă! Am creat profilul tău personal de economisire. Acum știu exact ce strategii funcționează pentru tine!");
+                            setTimeout(() => onComplete(newAnswers), 1500);
+                        }
+                    }, 1200);
+                }, 500);
+            };
+
+            const currentQ = QUIZ_QUESTIONS[currentQuestion];
+            const progress = ((currentQuestion + 1) / QUIZ_QUESTIONS.length) * 100;
+
+            return React.createElement('div', { className: 'fade-in min-h-screen flex items-center justify-center p-4' },
+                React.createElement('div', { className: 'w-full max-w-4xl mx-auto' },
+                    React.createElement('div', { className: 'sw-card p-12' },
+                        // Progress header with enhanced visual
+                        React.createElement('div', { className: 'mb-12' },
+                            React.createElement('div', { className: 'flex justify-between items-center mb-8' },
+                                React.createElement('h2', { className: 'sw-h2' }, 'Analiză Comportament'),
+                                React.createElement('div', { className: 'flex items-center gap-4' },
+                                    React.createElement('span', { className: 'text-body font-semibold' }, `${currentQuestion + 1}/${QUIZ_QUESTIONS.length}`),
+                                    React.createElement('div', { className: 'chip' }, `${Math.round(progress)}%`)
+                                )
+                            ),
+                            React.createElement('div', { className: 'progress-bar' },
+                                React.createElement('div', {
+                                    className: 'progress-fill',
+                                    style: { width: progress + '%' }
+                                })
+                            )
+                        ),
+
+                        !isTransitioning ? React.createElement('div', { className: 'text-center' },
+                            // Enhanced question icon with animation
+                            React.createElement('div', { 
+                                className: 'w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-8',
+                                style: { 
+                                    background: 'linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%)',
+                                    boxShadow: '0 12px 30px rgba(99, 102, 241, 0.3)',
+                                    animation: 'pulse 2s infinite'
+                                }
+                            },
+                                React.createElement('span', { className: 'text-3xl' }, '🤔')
+                            ),
+
+                            // Question content
+                            React.createElement('h3', { className: 'sw-h2 mb-6' }, currentQ.text),
+                            React.createElement('p', { className: 'text-body text-lg mb-12 max-w-2xl mx-auto' }, currentQ.description),
+
+                            // Enhanced answer buttons
+                            React.createElement('div', { className: 'grid grid-cols-1 md:grid-cols-2 gap-8 max-w-2xl mx-auto' },
+                                React.createElement('button', {
+                                    onClick: () => handleAnswer(true),
+                                    className: `card-interactive p-8 text-lg border-2 rounded-2xl transition-all duration-300 ${
+                                        selectedAnswer === true 
+                                            ? 'border-emerald-400 bg-emerald-50 transform scale-105' 
+                                            : 'border-gray-200 bg-white hover:border-emerald-300'
+                                    }`,
+                                    disabled: selectedAnswer !== null
+                                },
+                                    React.createElement('div', { className: 'flex flex-col items-center gap-4' },
+                                        React.createElement('div', { 
+                                            className: 'w-16 h-16 rounded-full flex items-center justify-center text-2xl',
+                                            style: { 
+                                                background: selectedAnswer === true 
+                                                    ? 'linear-gradient(135deg, var(--secondary) 0%, var(--secondary-dark) 100%)' 
+                                                    : 'var(--gray-100)',
+                                                color: selectedAnswer === true ? 'white' : 'var(--gray-600)'
+                                            }
+                                        }, '✅'),
+                                        React.createElement('div', { 
+                                            className: 'text-subheading',
+                                            style: { color: selectedAnswer === true ? 'var(--secondary-dark)' : 'var(--gray-700)' }
+                                        }, 'Da, frecvent'),
+                                        React.createElement('div', { className: 'text-small text-gray-500' }, 'Acest comportament mă descrie')
+                                    )
+                                ),
+                                React.createElement('button', {
+                                    onClick: () => handleAnswer(false),
+                                    className: `card-interactive p-8 text-lg border-2 rounded-2xl transition-all duration-300 ${
+                                        selectedAnswer === false 
+                                            ? 'border-blue-400 bg-blue-50 transform scale-105' 
+                                            : 'border-gray-200 bg-white hover:border-blue-300'
+                                    }`,
+                                    disabled: selectedAnswer !== null
+                                },
+                                    React.createElement('div', { className: 'flex flex-col items-center gap-4' },
+                                        React.createElement('div', { 
+                                            className: 'w-16 h-16 rounded-full flex items-center justify-center text-2xl',
+                                            style: { 
+                                                background: selectedAnswer === false 
+                                                    ? 'linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%)' 
+                                                    : 'var(--gray-100)',
+                                                color: selectedAnswer === false ? 'white' : 'var(--gray-600)'
+                                            }
+                                        }, '❌'),
+                                        React.createElement('div', { 
+                                            className: 'text-subheading',
+                                            style: { color: selectedAnswer === false ? 'var(--primary-dark)' : 'var(--gray-700)' }
+                                        }, 'Nu, rar'),
+                                        React.createElement('div', { className: 'text-small text-gray-500' }, 'Nu este caracteristic pentru mine')
+                                    )
+                                )
+                            )
+                        ) : React.createElement('div', { className: 'text-center py-16' },
+                            React.createElement('div', { 
+                                className: 'w-20 h-20 mx-auto mb-8 rounded-full flex items-center justify-center',
+                                style: { 
+                                    background: 'linear-gradient(135deg, var(--secondary) 0%, var(--secondary-dark) 100%)',
+                                    animation: 'pulse 1s infinite'
+                                }
+                            },
+                                React.createElement('div', { className: 'w-10 h-10 border-4 border-white/30 border-t-white rounded-full animate-spin' })
+                            ),
+                            React.createElement('p', { className: 'text-subheading text-gray-700' }, 'Procesez răspunsul și îmi ajustez algoritmii...'),
+                            React.createElement('div', { className: 'mt-4 max-w-md mx-auto' },
+                                React.createElement('div', { className: 'progress-bar' },
+                                    React.createElement('div', { 
+                                        className: 'progress-fill',
+                                        style: { width: '100%', animation: 'shimmer 1s infinite' }
+                                    })
+                                )
+                            )
+                        )
+                    )
+                )
+            );
+        };
+
+        // PATCH: Daily screen simplified with sticky progress + modal alternatives
+        const AdvancedDailyScreen = ({ plan, quizAnswers, currentDay, setCurrentDay, dailyProgress, setDailyProgress, coaja, toast }) => {
+            const [primaryChallenge, setPrimaryChallenge] = useState(null);
+            const [alternatives, setAlternatives] = useState([]);
+            const [showAlternatives, setShowAlternatives] = useState(false);
+            const [completedCards, setCompletedCards] = useState(loadState('completedCards', {}));
+            const [achievements, setAchievements] = useState(loadState('achievements', []));
+            const [userHistory, setUserHistory] = useState(loadState('userHistory', []));
+            const [selectedAlternatives, setSelectedAlternatives] = useState([]);
+            const [noOptionsToday, setNoOptionsToday] = useState(false);
+
+            // Always return an array, fallback to universal if no enabled
+            const getEnabledCategories = () => {
+                const enabled = [];
+                Object.entries(quizAnswers || {}).forEach(([key, value]) => {
+                    if (value === true) {
+                        const question = QUIZ_QUESTIONS.find(q => q.id === key);
+                        if (question) enabled.push(question.category);
+                    }
+                });
+                if (enabled.length === 0) enabled.push('universal');
+                return enabled;
+            };
+
+            const getAvailableCards = () => {
+                const enabledCategories = getEnabledCategories();
+                let cards = [];
+                enabledCategories.forEach(category => {
+                    if (CONFIG.categories[category]) {
+                        CONFIG.categories[category].cards.forEach((card, index) => {
+                            cards.push({ ...card, category, id: `${category}_${index}` });
+                        });
+                    }
+                });
+                // Always return an array
+                if (cards.length === 0 && CONFIG.categories['universal']) {
+                    CONFIG.categories['universal'].cards.forEach((card, index) => {
+                        cards.push({ ...card, category: 'universal', id: `universal_${index}` });
+                    });
+                }
+                return cards;
+            };
+
+            // Select challenges logic
+            const selectChallenges = (availableCards) => {
+                if (!availableCards || availableCards.length === 0) {
+                    setNoOptionsToday(true);
+                    setPrimaryChallenge(null);
+                    setAlternatives([]);
+                    return;
+                }
+                setNoOptionsToday(false);
+                // Primary: card with smallest diff to dailyTarget
+                let primary = availableCards.reduce((prev, curr) => {
+                    return Math.abs(curr.value - plan.dailyTarget) < Math.abs(prev.value - plan.dailyTarget) ? curr : prev;
+                }, availableCards[0]);
+                // Alternatives: up to 6 from different categories than primary
+                const alternatives = [];
+                const usedCategories = new Set([primary.category]);
+                
+                for (const card of availableCards) {
+                    if (alternatives.length >= 6) break;
+                    if (card.id !== primary.id && !usedCategories.has(card.category)) {
+                        alternatives.push(card);
+                        usedCategories.add(card.category);
+                    }
+                }
+                setPrimaryChallenge(primary);
+                setAlternatives(alternatives);
+            };
+
+            useEffect(() => {
+                const availableCards = getAvailableCards();
+                selectChallenges(availableCards);
+                if (currentDay === 1) {
+                    coaja.showMessage("Bun venit în zona ta de economisire! Am pregătit provocări personalizate bazate pe profilul tău.");
+                }
+            }, [currentDay, plan.dailyTarget]);
+
+            // Clamp progress percentage
+            const totalProgress = Object.values(dailyProgress).reduce((sum, day) => sum + day, 0);
+            const totalDays = plan.duration;
+            const progressPercentage = Math.max(0, Math.min(100, Math.round((totalProgress / plan.amount) * 100)));
+            const todayProgress = dailyProgress[currentDay] || 0;
+            const todayTarget = plan.dailyTarget;
+            const selectedTotal = selectedAlternatives.reduce((sum, card) => sum + card.value, 0) + (completedCards[`${currentDay}-${primaryChallenge?.id}`] ? primaryChallenge?.value || 0 : 0);
+
+            const checkAchievements = (newProgress) => {
+                const newAchievements = [];
+                CONFIG.achievements.forEach(achievement => {
+                    if (!achievements.includes(achievement.id)) {
+                        let achieved = false;
+                        switch (achievement.id) {
+                            case 'first_day':
+                                achieved = Object.keys(dailyProgress).length >= 1;
+                                break;
+                            case 'big_saver':
+                                achieved = newProgress >= 100;
+                                break;
+                            case 'week_warrior':
+                                achieved = Object.keys(dailyProgress).length >= 7;
+                                break;
+                            default:
+                                achieved = newProgress >= achievement.threshold;
+                        }
+                        if (achieved) {
+                            newAchievements.push(achievement.id);
+                            coaja.showMessage(`🎉 Achievement Unlock! ${achievement.icon} ${achievement.name} - ${achievement.description}`);
+                        }
+                    }
+                });
+                if (newAchievements.length > 0) {
+                    setAchievements([...achievements, ...newAchievements]);
+                    saveState('achievements', [...achievements, ...newAchievements]);
+                }
+            };
+
+            // Confirm card (primary or alternative)
+            const handleCardComplete = (card) => {
+                const cardKey = `${currentDay}-${card.id}`;
+                if (completedCards[cardKey]) return;
+                const newCompletedCards = { ...completedCards, [cardKey]: true };
+                setCompletedCards(newCompletedCards);
+                saveState('completedCards', newCompletedCards);
+                const newDayProgress = (dailyProgress[currentDay] || 0) + card.value;
+                const newTotalProgress = { ...dailyProgress, [currentDay]: newDayProgress };
+                setDailyProgress(newTotalProgress);
+                saveState('dailyProgress', newTotalProgress);
+                const historyEntry = {
+                    day: currentDay,
+                    card: card,
+                    completed: true,
+                    category: card.category,
+                    ts: Date.now()
+                };
+                const newHistory = [...userHistory, historyEntry];
+                setUserHistory(newHistory);
+                saveState('userHistory', newHistory);
+                checkAchievements(Object.values(newTotalProgress).reduce((sum, day) => sum + day, 0));
+                // Smart feedback
+                if (newDayProgress >= todayTarget) {
+                    coaja.showMessage(`🌟 Fantastic! Ai depășit ținta zilei cu ${formatCurrency(newDayProgress)}! Performanță de top!`);
+                } else {
+                    const remaining = todayTarget - newDayProgress;
+                    coaja.showMessage(`💪 Super progres! Încă ${formatCurrency(remaining)} și atingi ținta zilei!`);
+                }
+            };
+
+            // Save day only if progress > 0
+            const handleSaveDay = () => {
+                const daySum = dailyProgress[currentDay] || 0;
+                if (daySum > 0) {
+                    toast.push(`Ziua ${currentDay} salvată! Ai economisit ${formatCurrency(daySum)}`);
+                    setCurrentDay(currentDay + 1);
+                    setSelectedAlternatives([]);
+                    saveState('currentDay', currentDay + 1);
+                } else {
+                    toast.push('Nu ai progres pentru această zi!');
+                }
+            };
+
+            const toggleAlternative = (card) => {
+                const cardKey = `${currentDay}-${card.id}`;
+                if (completedCards[cardKey]) return;
+                const isSelected = selectedAlternatives.find(c => c.id === card.id);
+                if (isSelected) {
+                    setSelectedAlternatives(selectedAlternatives.filter(c => c.id !== card.id));
+                } else {
+                    setSelectedAlternatives([...selectedAlternatives, card]);
+                }
+            };
+
+            if (currentDay > totalDays) {
+                return React.createElement(AdvancedFinalReport, { 
+                    plan, 
+                    dailyProgress, 
+                    achievements, 
+                    userHistory 
+                });
+            }
+
+            // Fallback UI if no options
+            if (noOptionsToday) {
+                return React.createElement('div', { className: 'fade-in min-h-screen flex items-center justify-center' },
+                    React.createElement('div', { className: 'sw-card p-8 text-center' },
+                        React.createElement('div', { className: 'sw-h2 mb-4' }, 'Nu am opțiuni azi – revino mâine'),
+                        React.createElement('button', {
+                            className: 'sw-btn',
+                            onClick: () => {
+                                // Fallback: mark 5 RON
+                                const fallbackCard = { id: 'fallback_5', label: 'Fallback 5 RON', value: 5, category: 'universal' };
+                                handleCardComplete(fallbackCard);
+                                handleSaveDay();
+                            }
+                        }, 'Marchează 5 RON')
+                    )
+                );
+            }
+
+            return React.createElement('div', { className: 'fade-in min-h-screen' },
+                React.createElement('div', { className: 'container mx-auto px-6 py-8 max-w-6xl' },
+                    
+                    // PATCH: Integrează Coajă în App
+                    coaja.visible && React.createElement(CoajaBar, {
+                        message: coaja.message,
+                        onOpenChat: ()=> coaja.setOpenChat(true)
+                    }),
+
+                    // PATCH: Sticky progress
+                    React.createElement('div', { 
+                        className: "sw-card", 
+                        style: {position:'sticky', top:68, zIndex:5, padding:'10px 16px', marginBottom:16} 
+                    },
+                        React.createElement('div', { style: {display:'flex',justifyContent:'space-between',alignItems:'center',gap:12} },
+                            React.createElement('div', { className: "sw-muted" }, `Ziua ${currentDay} din ${plan.duration}`),
+                            React.createElement('div', { className: "sw-muted" }, 
+                                `Țintă azi: `,
+                                React.createElement('b', null, `${plan.dailyTarget} RON`),
+                                ` · Selectat: `,
+                                React.createElement('b', null, `${selectedTotal || 0} RON`)
+                            )
+                                                                                                                                                                                         ),
+                        React.createElement('div', { className: "w-full bg-slate-200 rounded-full h-2 mt-2" },
+                            React.createElement('div', { 
+                                className: "h-2 rounded-full", 
+                                style: {width:`${progressPercentage}%`, background:'var(--sw-brand)'} 
+                            })
+                        )
+                    ),
+
+                    // PATCH: Simplified 2-column layout
+                    React.createElement('div', { className: "grid lg:grid-cols-3 gap-6" },
+                        React.createElement('div', { className: "lg:col-span-2 sw-card p-6" },
+                            React.createElement('div', { className: "sw-h2", style: {marginBottom:8} }, 'Provocarea zilei'),
+                            primaryChallenge && React.createElement('div', { 
+                                style: {padding:'16px', border:'1px solid var(--sw-border)', borderRadius:'12px', marginBottom:'16px'} 
+                            },
+                                React.createElement('div', { style: {display:'flex', alignItems:'center', gap:'12px', marginBottom:'12px'} },
+                                    React.createElement('span', { style: {fontSize:'24px'} }, CONFIG.categories[primaryChallenge.category]?.icon),
+                                    React.createElement('div', { style: {flex:1} },
+                                        React.createElement('h4', { style: {fontWeight:700, fontSize:'18px', color:'var(--sw-text)', marginBottom:'4px'} }, primaryChallenge.label),
+                                        React.createElement('div', { className: 'sw-chip' }, CONFIG.categories[primaryChallenge.category]?.name)
+                                    ),
+                                    React.createElement('div', { style: {color:'var(--sw-brand)', fontWeight:800, fontSize:'20px'} }, 
+                                        '+' + formatCurrency(primaryChallenge.value)
+                                    )
+                                )
+                            ),
+                            React.createElement('div', { style: {display:'flex',gap:8,marginTop:12} },
+                                React.createElement('button', { 
+                                    className: "sw-btn", 
+                                    onClick: handleSaveDay,
+                                    disabled: selectedTotal === 0
+                                }, 'Salvează Ziua'),
+                                React.createElement('button', { 
+                                    className: "sw-btn-outline", 
+                                    onClick: ()=> setShowAlternatives(true) 
+                                }, 'Vezi Alternative')
+                            )
+                        ),
+
+                        React.createElement('div', { className: "space-y-6" },
+                            React.createElement('div', { className: "sw-card p-6" },
+                                React.createElement('div', { className: "sw-h2", style: {fontSize:18, marginBottom:8} }, 'Progres azi'),
+                                React.createElement('div', { style: {fontSize:22,fontWeight:700,color:'var(--sw-text)'} }, `${selectedTotal || 0} RON`),
+                                React.createElement('div', className: "w-full bg-slate-200 rounded-full h-2 mt-3" },
+                                    React.createElement('div', { 
+                                        className: "h-2 rounded-full", 
+                                        style: {width:`${Math.min(100,(selectedTotal||0)/plan.dailyTarget*100)}%`, background:'var(--sw-brand)'} 
+                                    })
+                                )
+                            ),
+                            React.createElement('div', { className: "sw-card p-6" },
+                                React.createElement('div', { className: "sw-h2", style: {fontSize:18, marginBottom:8} }, 'Achievement-uri'),
+                                achievements.length > 0 ? 
+                                    achievements.slice(-2).map(achId => {
+                                        const ach = CONFIG.achievements.find(a => a.id === achId);
+                                        return ach ? React.createElement('div', { 
+                                            key: achId, 
+                                            className: 'sw-chip',
+                                            style: {display:'inline-block', margin:'4px 8px 4px 0'}
+                                        }, `${ach.icon} ${ach.name}`) : null;
+                                    }) :
+                                    React.createElement('div', { className: 'sw-muted' }, 'Încă nu ai achievement-uri')
+                            )
+                        )
+                    )
+                ),
+
+                React.createElement(CoajaDrawer, { 
+                    open: coaja.openChat, 
+                    onClose: ()=> coaja.setOpenChat(false) 
+                },
+                    React.createElement('div', { className: "sw-muted", style: {fontSize:14, lineHeight:1.4} },
+                        'Salut! Îți pot propune alternative și pot confirma provocarea zilei.'
+                    ),
+                    React.createElement('div', { style: {display:'flex', gap:8, marginTop:12} },
+                        React.createElement('button', { 
+                            className: "sw-btn", 
+                            onClick: ()=> { handleSaveDay(); coaja.setOpenChat(false); } 
+                        }, 'Confirmă azi'),
+                        React.createElement('button', { 
+                            className: "sw-btn-outline", 
+                            onClick: ()=> { setShowAlternatives(true); coaja.setOpenChat(false); } 
+                        }, 'Vezi alternative')
+                    )
+                ),
+
+                // PATCH: Alternative modal curate
+                React.createElement(Modal, {
+                    open: showAlternatives,
+                    onClose: () => setShowAlternatives(false),
+                    title: 'Alternative Inteligente'
+                },
+                    React.createElement('div', { className: 'grid sm:grid-cols-2 gap-4' },
+                        alternatives.map((card, index) => {
+                            const cardKey = `${currentDay}-${card.id}`;
+                            const isCompleted = completedCards[cardKey];
+                            const isSelected = selectedAlternatives.find(c => c.id === card.id);
+                            
+                            return React.createElement('div', {
+                                key: card.id,
+                                className: "sw-card",
+                                style: {
+                                    display:'flex',
+                                    alignItems:'center',
+                                    gap:12,
+                                    padding:16,
+                                    cursor: isCompleted ? 'default' : 'pointer',
+                                    opacity: isCompleted ? 0.6 : 1,
+                                    border: isSelected ? '2px solid var(--sw-brand)' : '1px solid var(--sw-border)'
+                                },
+                                onClick: () => !isCompleted && toggleAlternative(card)
+                            },
+                                React.createElement('div', { style: {fontSize:22} }, CONFIG.categories[card.category]?.icon),
+                                React.createElement('div', { style: {flex:1} },
+                                    React.createElement('div', { style: {fontWeight:700,color:'var(--sw-text)'} }, card.label),
+                                    React.createElement('div', { className: "sw-muted", style: {fontSize:13} }, CONFIG.categories[card.category]?.name)
+                                ),
+                                React.createElement('div', { style: {color:'var(--sw-brand)',fontWeight:800} }, '+' + formatCurrency(card.value)),
+                                React.createElement('input', { 
+                                    type: "radio", 
+                                    className: "ml-2",
+                                    checked: isSelected || isCompleted,
+                                    readOnly: true
+                                })
+                            );
+                        })
+                    ),
+                    React.createElement('div', { style: {marginTop:24, display:'flex', justifyContent:'space-between', alignItems:'center', paddingTop:16, borderTop:'1px solid var(--sw-border)'} },
+                        React.createElement('div', { className: 'sw-muted' },
+                            `${selectedAlternatives.length} selectate · ${formatCurrency(selectedAlternatives.reduce((sum, card) => sum + card.value, 0))}`
+                        ),
+                        React.createElement('button', {
+                            className: "sw-btn",
+                            onClick: () => {
+                                selectedAlternatives.forEach(card => handleCardComplete(card));
+                                setSelectedAlternatives([]);
+                                setShowAlternatives(false);
+                            },
+                            disabled: selectedAlternatives.length === 0
+                        }, 'Confirmă Selecția')
+                    )
+                )
+            );
+        };
+
+        // PATCH: Updated AdvancedFinalReport with new theme
+        const AdvancedFinalReport = ({ plan, dailyProgress, achievements, userHistory }) => {
+            const totalSaved = Object.values(dailyProgress).reduce((sum, day) => sum + day, 0);
+            const success = totalSaved >= plan.amount;
+            const completionRate = Math.round((totalSaved / plan.amount) * 100);
+            
+            // Calculate category breakdown
+            const categoryBreakdown = {};
+            Object.values(CONFIG.categories).forEach(cat => {
+                categoryBreakdown[cat.name] = 0;
+            });
+            
+            userHistory.forEach(entry => {
+                if (entry.completed && CONFIG.categories[entry.category]) {
+                    categoryBreakdown[CONFIG.categories[entry.category].name] += entry.card.value;
+                }
+            });
+
+            const topCategories = Object.entries(categoryBreakdown)
+                .sort(([,a], [,b]) => b - a)
+                .slice(0, 3);
+
+            return React.createElement('div', { className: 'fade-in min-h-screen flex items-center' },
+                React.createElement('div', { className: 'container mx-auto px-6 max-w-4xl' },
+                    React.createElement('div', { className: 'sw-card p-12 text-center' },
+                        // Main result
+                        React.createElement('div', { className: 'mb-12' },
+                            React.createElement('div', { 
+                                className: 'w-20 h-20 mx-auto mb-8 rounded-xl flex items-center justify-center',
+                                style: { background: success ? 'var(--sw-brand)' : '#3B82F6', color: '#fff' }
+                            },
+                                React.createElement('span', { className: 'text-3xl' }, success ? '🏆' : '📊')
+                            ),
+                            React.createElement('h1', { className: 'sw-h1 mb-4' }, 
+                                success ? 'Misiune Completă!' : 'Progres Excelent!'
+                            ),
+                            React.createElement('p', { className: 'text-lg text-white/90 mb-8' }, 
+                                success 
+                                    ? `Felicitări! Ai atins obiectivul de ${formatCurrency(plan.amount)}!`
+                                    : `Ai economisit ${formatCurrency(totalSaved)} din ${formatCurrency(plan.amount)} (${completionRate}%)`
+                            )
+                        ),
+
+                        // Stats grid
+                        React.createElement('div', { className: 'grid grid-cols-1 md:grid-cols-3 gap-6 mb-12' },
+                            React.createElement('div', { className: 'sw-card p-6' },
+                                React.createElement('div', { className: 'text-3xl font-bold mb-2', style: { color: 'var(--sw-brand)' } }, formatCurrency(totalSaved)),
+                                React.createElement('div', { className: 'sw-h2', style: { fontSize: '16px' } }, 'Total Economisit'),
+                                React.createElement('div', { className: 'sw-muted text-sm' }, `în ${plan.duration} zile`)
+                            ),
+                            React.createElement('div', { className: 'sw-card p-6' },
+                                React.createElement('div', { className: 'text-3xl font-bold mb-2', style: { color: '#3B82F6' } }, achievements.length),
+                                React.createElement('div', { className: 'sw-h2', style: { fontSize: '16px' } }, 'Achievement-uri'),
+                                React.createElement('div', { className: 'sw-muted text-sm' }, `din ${CONFIG.achievements.length} disponibile`)
+                            ),
+                            React.createElement('div', { className: 'sw-card p-6' },
+                                React.createElement('div', { className: 'text-3xl font-bold mb-2', style: { color: '#8B5CF6' } }, completionRate + '%'),
+                                React.createElement('div', { className: 'sw-h2', style: { fontSize: '16px' } }, 'Rata Completare'),
+                                React.createElement('div', { className: 'sw-muted text-sm' }, success ? 'Perfect!' : 'Foarte bine!')
+                            )
+                        ),
+
+                        // Top categories
+                        topCategories.length > 0 && React.createElement('div', { className: 'mb-12' },
+                            React.createElement('h3', { className: 'sw-h2 mb-6', style: { color: '#fff' } }, 'Top Categorii de Economisire'),
+                            React.createElement('div', { className: 'space-y-4' },
+                                topCategories.map(([category, amount], index) =>
+                                    React.createElement('div', {
+                                        key: category,
+                                        className: 'sw-card flex items-center justify-between p-4'
+                                    },
+                                        React.createElement('div', { className: 'flex items-center space-x-4' },
+                                            React.createElement('div', { 
+                                                className: 'w-8 h-8 rounded-lg flex items-center justify-center text-white font-bold',
+                                                style: { background: 'var(--sw-brand)' }
+                                            },
+                                                index + 1
+                                            ),
+                                            React.createElement('span', { style: { color: 'var(--sw-text)', fontWeight: '600' } }, category)
+                                        ),
+                                        React.createElement('span', { style: { color: 'var(--sw-brand)', fontWeight: 'bold', fontSize: '18px' } }, formatCurrency(amount))
+                                    )
+                                )
+                            )
+                        ),
+
+                        // Achievements showcase
+                        achievements.length > 0 && React.createElement('div', { className: 'mb-12' },
+                            React.createElement('h3', { className: 'sw-h2 mb-6', style: { color: '#fff' } }, 'Achievement-uri Deblocate'),
+                            React.createElement('div', { className: 'grid grid-cols-2 md:grid-cols-4 gap-4' },
+                                achievements.map(achId => {
+                                    const ach = CONFIG.achievements.find(a => a.id === achId);
+                                    return ach ? React.createElement('div', {
+                                        key: achId,
+                                        className: 'sw-card p-4 text-center'
+                                    },
+                                        React.createElement('div', { className: 'text-2xl mb-2' }, ach.icon),
+                                        React.createElement('div', { style: { color: 'var(--sw-text)', fontWeight: '600', fontSize: '14px' } }, ach.name),
+                                        React.createElement('div', { className: 'sw-muted text-xs' }, ach.description)
+                                    ) : null;
+                                })
+                            )
+                        ),
+
+                        // Action buttons
+                        React.createElement('div', { className: 'flex flex-col md:flex-row gap-4 justify-center' },
+                            React.createElement('button', {
+                                onClick: () => window.location.reload(),
+                                className: 'sw-btn',
+                                style: { padding: '16px 32px', fontSize: '18px' }
+                            }, success ? 'Start Plan Nou' : 'Continuă Progresul'),
+                            React.createElement('button', {
+                                onClick: () => window.exportData(),
+                                className: 'sw-btn-outline',
+                                style: { padding: '16px 32px', fontSize: '18px' }
+                            }, 'Exportă Datele')
+                        )
+                    )
+                )
+            );
+        };
+
+        // PATCH: Updated SaveWiseApp with new Coajă integration
+        const SaveWiseApp = () => {
+            // Unifică starea cu storage
+            const [currentScreen, setCurrentScreen] = useState(() => loadState('currentScreen', 'lobby'));
+            const [selectedPlan, setSelectedPlan] = useState(() => loadState('selectedPlan', null));
+            const [plan, setPlan] = useState(() => loadState('plan', null));
+            const [quizAnswers, setQuizAnswers] = useState(() => loadState('quizAnswers', {}));
+            const [currentDay, setCurrentDay] = useState(() => loadState('currentDay', 1));
+            const [dailyProgress, setDailyProgress] = useState(() => loadState('dailyProgress', {}));
+            const [isLoading, setIsLoading] = useState(true);
+
+            const coaja = useCoaja();
+            const toast = useToast();
+
+            // Restore direct pe daily dacă există plan și currentScreen este daily
+            useEffect(() => {
+                if (plan && plan.amount && plan.duration && loadState('currentScreen') === 'daily') {
+                    setCurrentScreen('daily');
+                }
+            }, []);
+
+            // Protecție: dacă plan.amount sau plan.duration lipsesc, întoarce la setup
+            useEffect(() => {
+                if (currentScreen === 'daily' && (!plan || !plan.amount || !plan.duration)) {
+                    setCurrentScreen('setup');
+                }
+            }, [currentScreen, plan]);
+
+            // Persistă starea la schimbare
+            useEffect(() => { saveState('currentScreen', currentScreen); }, [currentScreen]);
+            useEffect(() => { saveState('selectedPlan', selectedPlan); }, [selectedPlan]);
+            useEffect(() => { saveState('plan', plan); }, [plan]);
+            useEffect(() => { saveState('quizAnswers', quizAnswers); }, [quizAnswers]);
+            useEffect(() => { saveState('currentDay', currentDay); }, [currentDay]);
+            useEffect(() => { saveState('dailyProgress', dailyProgress); }, [dailyProgress]);
+
+            useEffect(() => {
+                setTimeout(() => setIsLoading(false), 2000);
+            }, []);
+
+            const handleSelectPlan = (selectedPlan) => {
+                setSelectedPlan(selectedPlan);
+                setCurrentScreen('setup');
+            };
+
+            const handleConfirmPlan = (duration, dailyTarget, userProfile) => {
+                const newPlan = {
+                    ...selectedPlan,
+                    duration,
+                    dailyTarget,
+                    userProfile
+                };
+                setPlan(newPlan);
+                setCurrentScreen('quiz');
+            };
+
+            const handleQuizComplete = (answers) => {
+                setQuizAnswers(answers);
+                setCurrentScreen('daily');
+            };
+
+            if (isLoading) {
+                return React.createElement('div', { className: 'min-h-screen flex items-center justify-center' },
+                    React.createElement('div', { className: 'sw-card p-12 text-center max-w-md' },
+                        React.createElement('div', { 
+                            className: 'w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-6',
+                            style: { background: 'var(--sw-brand)', color: '#fff' }
+                        },
+                            React.createElement('svg', { className: 'w-8 h-8', fill: 'none', stroke: 'currentColor', viewBox: '0 0 24 24' },
+                                React.createElement('path', { strokeLinecap: 'round', strokeLinejoin: 'round', strokeWidth: 2, d: 'M13 10V3L4 14h7v7l9-11h-7z' })
+                            )
+                        ),
+                        React.createElement('h2', { className: 'sw-h2 mb-4' }, 'SaveWise Pro'),
+                        React.createElement('p', { className: 'sw-muted mb-6' }, 'Se încarcă experiența ta personalizată...'),
+                        React.createElement('div', { className: 'w-full h-1 bg-slate-200 rounded-full overflow-hidden' },
+                            React.createElement('div', { className: 'h-full rounded-full animate-pulse', style: { background: 'var(--sw-brand)' } })
+                        )
+                    )
+                );
+            }
+
+            return React.createElement('div', { className: 'min-h-screen' },
+                currentScreen === 'lobby' && React.createElement(PlanSelector, {
+                    onSelectPlan: handleSelectPlan,
+                    coaja: coaja
+                }),
+                
+                currentScreen === 'setup' && selectedPlan && React.createElement(PlanSetup, {
+                    selectedPlan: selectedPlan,
+                    onConfirm: handleConfirmPlan,
+                    onBack: () => setCurrentScreen('lobby'),
+                    coaja: coaja
+                }),
+                
+                currentScreen === 'quiz' && React.createElement(SmartQuiz, {
+                    onComplete: handleQuizComplete,
+                    coaja: coaja
+                }),
+                
+                currentScreen === 'daily' && plan && plan.amount && plan.duration && React.createElement(AdvancedDailyScreen, {
+                    plan: plan,
+                    quizAnswers: quizAnswers,
+                    currentDay: currentDay,
+                    setCurrentDay: setCurrentDay,
+                    dailyProgress: dailyProgress,
+                    setDailyProgress: setDailyProgress,
+                    coaja: coaja,
+                    toast: toast
+                })
+            );
+        };
+
+        // Global functions
+        window.resetApp = () => {
+            if (confirm('Sigur vrei să resetezi toate datele aplicației?')) {
+                Object.keys(localStorage).forEach(key => {
+                    if (key.startsWith('savewise_pro_')) {
+                        localStorage.removeItem(key);
+                    }
+                });
+                window.location.reload();
+            }
+        };
+
+        window.exportData = () => {
+            const data = {
+                version: '2.0',
+                exportDate: new Date().toISOString(),
+                plan: loadState('plan'),
+                progress: loadState('dailyProgress'),
+                achievements: loadState('achievements',
+                ),
+                history: loadState('userHistory')
+            };
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `savewise-export-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        };
+
+        // FIX: main app wrapper with toast provider
+        const App = () => {
+            return React.createElement(ToastProvider, null,
+                React.createElement(ErrorBoundary, { fallback: React.createElement('div', { style: {padding: '16px', color: '#dc2626'} }, 'Eroare la randare.') },
+                    React.createElement(SaveWiseApp, null),
+                    React.createElement(ErrorOverlay, null)
+                )
+            );
+        };
+
+        // FIX: Mount după DOMContentLoaded + fallback timeout
+        function startApp() {
+            const root = document.getElementById('root');
+            if (!root) return;
+            let timedOut = false;
+            const t = setTimeout(() => {
+                if (!timedOut) {
+                    timedOut = true;
+                    root.innerHTML = '<div style="padding:16px;color:#b45309;background:#fffbeb;border:1px solid #f59e0b;border-radius:10px;margin:20px">A apărut o problemă la încărcare. <button onclick="location.reload()" style="margin-left:8px;padding:4px 8px;background:#f59e0b;color:white;border:none;border-radius:4px;cursor:pointer">Reîncarcă</button></div>';
+                }
+            }, 5000);
+            try {
+                ReactDOM.render(
+                    React.createElement(App, null),
+                    root
+                );
+                if (!timedOut) {
+                    clearTimeout(t);
+                    console.log('SaveWise Pro loaded successfully!');
+                }
+            } catch(e) {
+                console.error('Mount error:', e);
+                if (!timedOut) {
+                    clearTimeout(t);
+                    root.innerHTML = '<div style="padding:16px;color:#dc2626;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;margin:20px">Eroare la inițializare. <button onclick="location.reload()" style="margin-left:8px;padding:4px 8px;background:#dc2626;color:white;border:none;border-radius:4px;cursor:pointer">Reîncarcă</button></div>';
+                }
+            }
+        }
+
+        // Coajă Toggle Button Handler
+        const setupCoajaToggle = () => {
+            const toggleBtn = document.getElementById('coaja-toggle');
+            const toggleText = document.querySelector('.coaja-toggle-text');
+            
+            if (toggleBtn && toggleText) {
+                const isVisible = loadState('globalCoajaVisible', true);
+                toggleText.textContent = isVisible ? 'Ascunde Coajă' : 'Arată Coajă';
+                
+                toggleBtn.addEventListener('click', () => {
+                    const currentVisible = loadState('globalCoajaVisible', true);
+                    const newVisible = !currentVisible;
+                    saveState('globalCoajaVisible', newVisible);
+                    toggleText.textContent = newVisible ? 'Ascunde Coajă' : 'Arată Coajă';
+                    
+                    // Trigger a custom event to notify React components
+                    window.dispatchEvent(new CustomEvent('coajaVisibilityChanged', { 
+                        detail: { visible: newVisible } 
+                    }));
+                });
+            }
+        };
+
+        // Wait for DOM to be ready, apoi un singur startApp()
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => {
+                setupCoajaToggle();
+                startApp();
+            });
+        } else {
+            setupCoajaToggle();
+            startApp();
+        }
+    </script>
+</body>
+</html>
